@@ -172,11 +172,14 @@ def multi_agent_graph(model, reasoning, seed):
 
             for response in response_list:
                 print(response)
-                suspect1_rating = response[1][choices[0]]
-                suspect2_rating = response[1][choices[1]]
+                try:
+                    suspect1_rating = response[1][choices[0]]
+                    suspect2_rating = response[1][choices[1]]
 
-                if suspect1_rating != suspect2_rating:
-                    key_evidence.append(response[0])
+                    if suspect1_rating != suspect2_rating:
+                        key_evidence.append(response[0])
+                except:
+                    print(f"Suspect Mismatch: {suspect1_rating}, {suspect2_rating}")
 
             return key_evidence
 
